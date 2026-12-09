@@ -3,6 +3,7 @@
 
 import io
 import os
+import sys
 
 import requests
 from bs4 import BeautifulSoup
@@ -42,10 +43,10 @@ def main():
     map_entries = list_page.find_all('table')[1].find_all('tr')[1:]
 
     if requests_cache:
-        print("Using DL cache")
+        print("Using DL cache", file=sys.stderr)
         requests_cache.install_cache('tf2maps_dl_cache')
     else:
-        print("Not using DL cache, install requests-cache")
+        print("Not using DL cache, install requests-cache", file=sys.stderr)
 
     for map_entry in map_entries:
         map_datas.append((map_entry.find('code').text, map_entry.find_all('a')[1].get('href')))

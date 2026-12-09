@@ -12,11 +12,13 @@ import gamemodes
 def main():
     gamemodes_reversed = {gamemodes.modes[key]: key for key in gamemodes.modes}
     gamemodes_reversed['Attack/Defend (Medieval)'] = 'medieval-mode'
+    gamemodes_reversed['Capture the FlagMedieval'] = 'medieval-mode'
     gamemodes_reversed['Medieval'] = 'medieval-mode'
     gamemodes_reversed['Domination'] = 'control-point'
     gamemodes_reversed['Hold the Flag'] = 'special-delivery'
     gamemodes_reversed['N/A'] = 'control-point'
-    gamemode_replacements = [('d(M', 'd (M'), ('t(D', 't (D'), (' Mode', ''), ('Developer aidTest', 'No gamemode'), ('Developer aidControl Point', 'Control Point'), ('Capture point', 'Control Point')]
+    gamemode_replacements = [('d(M', 'd (M'), ('t(D', 't (D'), (' Mode', ''), ('Developer aidTest', 'No gamemode'), ('Developer aidControl Point', 'Control Point'),
+                             ('Capture point', 'Control Point'), ('Attack/DefendMedieval', 'Attack/Defend (Medieval)'), ('Capture the FlagMedieval', 'Medieval')]
     gamemode_overrides = {'tc_hydro': ('territorial-control', 'Territorial Control'),
                           'cp_degrootkeep': ('attack-defend', 'Attack/Defend (Medieval)'),
                           'cp_degrootkeep_rats': ('attack-defend', 'Attack/Defend (Medieval)'),
