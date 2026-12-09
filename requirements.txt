@@ -3,14 +3,14 @@ certifi==2026.11.20
 charset-normalizer==3.5.3
 cython==3.3.2
 discoIPC==1.0.0
-idna==3.20
+idna==3.21
 lxml==6.2.1
 orjson==3.13.0
 pillow==13.0.0
 psutil==7.2.2
 requests-futures==1.1.0
 requests==2.34.2
-sentry-sdk==2.77.0
+sentry-sdk==2.78.0
 setuptools==84.2.1
 urllib3==2.8.0
 vdf==3.4
