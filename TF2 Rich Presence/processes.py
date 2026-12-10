@@ -124,7 +124,12 @@ class ProcessScanner:
 
         try:
             process: psutil.Process = psutil.Process(pid=pid)
-            running: bool = [name for name in self.executables[os.name] if name in process.name().lower()] != []
+            process_name: str = process.name().lower()
+
+            if process_name == 'vesktop.exe':
+                process_name = 'discord.exe'
+
+            running: bool = [name for name in self.executables[os.name] if name in process_name] != []
             p_info['running'] = running
 
             if not running:
@@ -195,12 +200,15 @@ class ProcessScanner:
         for process_line in processes:
             process: list = process_line.split()
 
-            for ref_name in ('tf_win64.exe', 'Steam.exe', 'steam.exe', 'Discord'):
+            for ref_name in ('tf_win64.exe', 'Steam.exe', 'steam.exe', 'Discord', 'vesktop.exe'):
                 if ref_name in process[0]:
                     try:
-                        self.parsed_tasklist[ref_name.lower()] = int(process[1])
+                        pid: int = int(process[1])
                     except ValueError:
                         self.log.error(f"Couldn't parse PID from process {process}")
+                    else:
+                        process_name = 'discord' if ref_name == 'vesktop.exe' else ref_name.lower()
+                        self.parsed_tasklist[process_name] = int(pid)
 
         self.process_data['TF2']['running'] = 'tf_win64.exe' in self.parsed_tasklist
         self.process_data['Steam']['running'] = 'steam.exe' in self.parsed_tasklist
